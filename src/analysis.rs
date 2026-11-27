@@ -716,7 +716,6 @@ pub fn chronic_keys(ind: &Ind, thr: &[(&'static str, f64)]) -> Vec<&'static str>
         .collect()
 }
 
-/// Per ogni ora (da `t0`, `nh` ore): massimo, fra gli indicatori, del rapporto valore / soglia.
 /// Carico massimo rispetto alla soglia in `n` blocchi di `step` secondi a partire da `t0`.
 pub fn binned_stress(ind: &Ind, thr: &[(&'static str, f64)], t0: i64, step: i64, n: usize) -> Vec<f32> {
     let mut out = vec![f32::NAN; n];

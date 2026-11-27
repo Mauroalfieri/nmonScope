@@ -7,6 +7,9 @@ resource was critical, shows which signals came before them and estimates where 
 Written in Rust with [egui](https://github.com/emilk/egui): a single native executable for macOS, Windows and Linux,
 with no runtime to install.
 
+Documentation: the [nmonScope wiki](https://github.com/Mauroalfieri/nmonScope/wiki) explains every view, the
+analysis rules, the command line and how to record nmon data.
+
 The interface is available in **English (US)** and **Italian**, and starts in English. Other languages can be added
 with a plain text file, without recompiling (see [Languages](#languages)).
 
@@ -107,13 +110,52 @@ nmonScope --screenshot out.png --view andamento [--dark] [--event] [--detail] /d
 
 `--view` accepts `andamento` (trends), `processi` (processes) or `analisi` (predictive analysis).
 
-### Recording nmon files
+## Recording nmon data
 
-For the best results record with process data and a regular interval, for example one file per day with a sample
-every 5 minutes:
+nmonScope reads the files written by nmon in spreadsheet mode. Record on every server you want to watch, one file per
+day, starting at 00:00. Full details are in the [wiki](https://github.com/Mauroalfieri/nmonScope/wiki/Recording-nmon-data).
+
+### Options nmonScope needs
 
 ```bash
-nmon -f -T -s 300 -c 288 -m /var/log/nmon
+nmon -f -T -s <seconds> -c <count> -m <directory>
+```
+
+| Option | Meaning | Why it is needed |
+| --- | --- | --- |
+| `-f` | spreadsheet mode: writes `<host>_<YYMMDD>_<HHMM>.nmon` and runs in the background | the only format nmonScope reads |
+| `-T` | top processes with their command lines (`TOP` and `UARG` sections) | without it the **Processes** view is empty |
+| `-s` | seconds between samples | resolution of charts and events |
+| `-c` | number of samples | `-s` × `-c` = 86,400 covers exactly 24 hours |
+| `-m` | output directory | keeps each server's files together |
+
+Everything else the analysis uses is recorded by default: `CPU_ALL` (CPU busy and I/O wait), `MEM` or `MEMNEW`
+(memory, and swap on Linux), `DISKBUSY` (busiest disk), `JFSFILE` (fullest filesystem) and `NET` (network). Do not
+use `-J` on Linux (it turns off `JFSFILE`), nor `-x`/`-X` (they impose their own interval).
+
+### Daily schedule at 00:00
+
+Create the output folder once (`mkdir -p /var/log/nmon`), then add **one** of these lines to root's crontab
+(`crontab -e`). `0 0 * * *` means every day at 00:00; each run lasts 24 hours.
+
+| Interval | crontab line |
+| --- | --- |
+| 1 minute (1,440 samples) | `0 0 * * * /usr/bin/nmon -f -T -s 60 -c 1440 -m /var/log/nmon >/dev/null 2>&1` |
+| 5 minutes (288 samples, recommended) | `0 0 * * * /usr/bin/nmon -f -T -s 300 -c 288 -m /var/log/nmon >/dev/null 2>&1` |
+| 10 minutes (144 samples) | `0 0 * * * /usr/bin/nmon -f -T -s 600 -c 144 -m /var/log/nmon >/dev/null 2>&1` |
+
+- Check the path with `which nmon`: on AIX `/usr/bin/nmon` is the built-in `topas_nmon`; on Linux install the
+  `nmon` package.
+- Run it as root so that all processes and disks are recorded.
+- 1 minute suits troubleshooting, 5 minutes everyday monitoring, 10 minutes long-term trends. With 10-minute data set
+  the warning-sign window in **Predictive analysis** to 60 minutes or more.
+- To start recording today without waiting for midnight, and to restart after a reboot, see the
+  [wiki](https://github.com/Mauroalfieri/nmonScope/wiki/Recording-nmon-data#starting-today-without-waiting-for-midnight).
+
+Delete old files with a second line, for example keeping 90 days:
+
+```cron
+30 0 * * * find /var/log/nmon -name '*.nmon' -mtime +90 -exec rm -f {} \;
 ```
 
 ## Building from source

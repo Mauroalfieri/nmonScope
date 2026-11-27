@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>nmonScope</title>
+  <defs>
+    <linearGradient id="g" x1="80" y1="120" x2="432" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F62FE"/>
+      <stop offset="0.55" stop-color="#8A3FFC"/>
+      <stop offset="1" stop-color="#08BDBA"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#141B2E"/>
+      <stop offset="1" stop-color="#070A12"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- oculare -->
+  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#g)" stroke-width="12"/>
+  <g stroke="url(#g)" stroke-width="12" stroke-linecap="round">
+    <path d="M256 30v28M256 454v28M30 256h28M454 256h28"/>
+  </g>
+  <!-- monogramma n + ECG + S, tracciato unico -->
+  <path transform="translate(0 -12)" fill="none" stroke="url(#g)" stroke-width="30"
+        stroke-linecap="round" stroke-linejoin="round"
+        d="M106 342 V258 C106 216 128 196 154 196 C180 196 202 216 202 258 V292
+           L220 292 L238 214 L260 366 L276 292 L288 292
+           C296 326 318 340 348 340 C380 340 402 322 402 296
+           C402 268 376 260 352 256 C328 252 306 243 306 216
+           C306 194 326 182 352 182 C376 182 394 192 402 208"/>
+</svg>

@@ -1,0 +1,95 @@
+name: Build
+
+# Builds macOS, Windows and Linux binaries on every push and pull request.
+# Pushing a tag such as v0.2.0 also publishes them as a GitHub Release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build universal app and disk image
+        run: scripts/bundle_macos.sh
+      - name: Zip the app
+        run: cd dist && ditto -c -k --keepParent "nmonScope.app" nmonScope-macos-universal.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/nmonScope-macos-universal.dmg
+            dist/nmonScope-macos-universal.zip
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/pkg | Out-Null
+          Copy-Item target/release/nmonScope.exe dist/pkg/
+          Copy-Item -Recurse lang dist/pkg/lang
+          Compress-Archive -Path dist/pkg/* -DestinationPath dist/nmonScope-windows-x86_64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/nmonScope-windows-x86_64.zip
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev \
+            libxcb-xfixes0-dev libgl1-mesa-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release
+      - name: Package
+        run: |
+          mkdir -p dist/pkg
+          cp target/release/nmonScope dist/pkg/
+          cp -R lang dist/pkg/lang
+          tar -czf dist/nmonScope-linux-x86_64.tar.gz -C dist/pkg nmonScope lang
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/nmonScope-linux-x86_64.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: nmonScope ${{ github.ref_name }}
+          files: dist/*
+          generate_release_notes: true

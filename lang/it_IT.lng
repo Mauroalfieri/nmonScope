@@ -1,0 +1,377 @@
+# nmonScope — Italiano (it_IT)
+#
+# Una voce per riga: chiave = testo. Le righe che iniziano con # sono commenti.
+# I segnaposto tra graffe, come {n} o {server}, vengono sostituiti dal programma: lasciali invariati.
+# \n va a capo. Per aggiungere una lingua copia questo file come xx_YY.lng (per esempio fr_FR.lng) e traduci i testi.
+
+# --- Lingua
+language.name = Italiano
+
+# --- Giorni
+day.short.0 = lun
+day.short.1 = mar
+day.short.2 = mer
+day.short.3 = gio
+day.short.4 = ven
+day.short.5 = sab
+day.short.6 = dom
+day.cap.0 = Lun
+day.cap.1 = Mar
+day.cap.2 = Mer
+day.cap.3 = Gio
+day.cap.4 = Ven
+day.cap.5 = Sab
+day.cap.6 = Dom
+day.long.0 = lunedì
+day.long.1 = martedì
+day.long.2 = mercoledì
+day.long.3 = giovedì
+day.long.4 = venerdì
+day.long.5 = sabato
+day.long.6 = domenica
+
+# --- Mesi
+month.short.0 = gen
+month.short.1 = feb
+month.short.2 = mar
+month.short.3 = apr
+month.short.4 = mag
+month.short.5 = giu
+month.short.6 = lug
+month.short.7 = ago
+month.short.8 = set
+month.short.9 = ott
+month.short.10 = nov
+month.short.11 = dic
+
+# --- Formati delle date
+date.wd_day_month = {wd} {day} {month}
+date.wd_day = {wd} {day}
+date.day_month = {day} {month}
+date.day_month_year = {day} {month} {year}
+date.month_year = {month} {year}
+date.short_dt = %d/%m %H:%M
+
+# --- Numeri
+num.decimal = ,
+
+# --- Durate
+dur.minutes = {n} minuti
+dur.day = {n} giorno
+dur.days = {n} giorni
+dur.hour = {n} ora
+dur.hours = {n} ore
+dur.and = e
+
+# --- Stime di tempo
+eta.minutes = circa {n} minuti
+eta.hours = circa {n} ore
+eta.days = circa {n} giorni
+
+# --- Intestazione
+header.dark = Tema scuro
+header.no_files = Nessun file caricato
+header.subtitle = {servers}, {files}, dati dal {from} al {to}
+header.language_tip = Lingua dell'interfaccia (file nella cartella lang)
+
+# --- Viste
+view.trend = Andamento
+view.procs = Processi
+view.analysis = Analisi predittiva
+
+# --- Pulsanti
+btn.add_files = Aggiungi file nmon
+btn.add_folder = Aggiungi cartella
+btn.clear = Svuota
+
+# --- Finestre di dialogo
+dialog.pick_files = Seleziona file nmon
+dialog.filter_nmon = File nmon
+dialog.filter_all = Tutti i file
+dialog.pick_folder = Cartella con i file nmon
+
+# --- Errori
+errors.title = File non letti
+errors.intro = Questi file non sono stati caricati:
+errors.no_nmon_data = {file}: nessun dato nmon riconosciuto
+
+# --- Barra di stato
+status.no_nmon_in = Nessun file .nmon in {dir}.
+status.reading = Lettura dei file: {done} di {total}…
+status.read_error = Lettura interrotta da un errore.
+status.loaded = Caricati {files} di {servers}. Dati sui processi (nmon -T) per {procs}.{failed}
+status.files_failed = {n} file non letti.
+status.cleared = Dati azzerati.
+status.welcome = Carica uno o più file nmon per iniziare: «Aggiungi file nmon», «Aggiungi cartella» oppure trascinali nella finestra.
+status.dates_swapped = La data di inizio viene dopo la data di fine: scambiale.
+status.bad_date = Data non valida: scrivila come AAAA-MM-GG HH:MM, per esempio 2026-11-17 02:00.
+status.thr_not_number = La soglia di «{name}» non è un numero.
+status.load_first = Carica prima uno o più file nmon.
+status.params_int = I minuti dei parametri dell'analisi devono essere numeri interi.
+status.analysis_skipped = Analisi non eseguita: servono sezioni come CPU_ALL, MEM, DISKBUSY o NET e almeno 10 campioni.
+status.analysis_done = Analisi completata: {events} su {servers}.
+status.no_procs = Nessun dato sui processi per i server selezionati: servono file registrati con nmon -T (sezioni TOP e UARG).
+status.procs_listed = {n} attivi nel periodo su {servers}. Seleziona quelli da disegnare.
+status.select_proc = Seleziona almeno un processo dall'elenco, oppure usa «Seleziona i primi N».
+status.language = Lingua dell'interfaccia: {name}.
+
+# --- Periodo
+period.title = Periodo
+period.from = Dal
+period.to = al
+period.all = Tutto il periodo
+period.7d = Ultimi 7 giorni
+period.3d = Ultimi 3 giorni
+period.24h = Ultime 24 ore
+period.n_days = {n} giorni
+period.n_hours = {n} ore
+period.n_min = {n} min
+
+# --- Striscia del periodo
+strip.hint = Trascina sulla striscia per ingrandire un intervallo, fino al minuto; fai clic su un giorno o su un'ora per aprirli.
+strip.chronic = Non contano nei colori perché sono oltre soglia quasi sempre: {list}.
+strip.empty = Il periodo dei dati comparirà qui dopo aver caricato i file nmon.
+strip.reset = ‹ Periodo intero
+strip.reset_tip = Riporta la striscia e i grafici all'intero periodo dei dati
+strip.block = (blocco di {dur})
+strip.tip_nodata = {server}, {when}: nessun dato.
+strip.tip_peak = {server}, {when}: picco al {pct} % della soglia.
+
+# --- Legenda
+legend.load = Carico rispetto alla soglia
+legend.over = oltre
+legend.event = criticità
+
+# --- Liste
+list.none = Nessuna
+list.all = Tutte
+list.filter = Filtra…
+list.empty = Nessuna voce.
+
+# --- Filtri
+filters.servers = Server
+filters.no_servers = Nessun server caricato.
+filters.n_files = {n}
+filters.resources = Risorse
+filters.columns = Colonne
+filters.columns_hint = Nessuna scelta: tutte le colonne.
+filters.highlight = Evidenzia criticità
+filters.loaded = File caricati
+filters.loaded_none = Nessuno.
+
+# --- Grafici
+charts.title = Grafici
+charts.empty = Carica uno o più file nmon con «Aggiungi file nmon» o «Aggiungi cartella», oppure trascinali nella finestra. I grafici compariranno qui.
+charts.choose = Scegli almeno un server e una risorsa nella colonna a sinistra.
+charts.peak = picco {value} su {what}
+charts.legend_hidden = Legenda nascosta nei grafici con più di 8 serie: restringi le colonne o passa sopra le linee.
+
+# --- Grafici: navigazione
+plot.pick_started = Inizio fissato a {time}: fai clic sul punto di fine (Esc annulla).
+plot.hint = Fai clic in due punti per ingrandire l'intervallo tra i due; scorri in orizzontale (o Maiusc + rotellina) per spostarti nel tempo.
+plot.hint_detail = Trascina per spostare; tasto destro trascinato per ingrandire un'area; doppio clic o «Vista intera» per tornare al periodo.
+
+# --- Pulsanti dei grafici
+tb.zoom_out = Zoom −
+tb.zoom_out_tip_view = Allarga l'intervallo visibile
+tb.zoom_in = Zoom +
+tb.zoom_in_tip_view = Restringi l'intervallo visibile
+tb.full_view = Vista intera
+tb.full_view_tip = Torna all'intero periodo scelto
+tb.whole_period = Periodo intero
+tb.whole_period_tip = Torna all'intero periodo dei dati
+tb.zoom_out_tip = Raddoppia il periodo attorno al centro
+tb.zoom_in_tip = Dimezza il periodo attorno al centro
+tb.back = ‹ Indietro
+tb.back_tip = Torna al periodo precedente
+
+# --- Dettaglio criticità
+detail.subtitle = {time}, valori in % della soglia
+detail.back = Torna ai grafici
+detail.severity = Gravità {sev}, picco {value} {unit}
+detail.y_axis = % della soglia
+detail.signal_window = finestra dei segnali
+detail.event = criticità
+
+# --- Criticità
+crit.title = Criticità
+crit.in_period = {n} nel periodo
+crit.empty = Carica i file nmon: l'analisi parte da sola e le criticità compaiono qui.
+crit.none = Nessuna criticità in questo periodo con le soglie impostate.
+crit.none_hidden = Nessuna criticità in questo periodo. Allarga il periodo o riattiva le gravità nascoste.
+crit.more = Altre {n} criticità non mostrate: restringi il periodo.
+crit.row = {day}, {from}–{to}, {dur}. Picco {peak} {unit} (soglia {thr})
+crit.before = Nei {n} minuti prima
+crit.no_data_before = Dati insufficienti prima dell'evento.
+crit.no_signal = Nessun segnale premonitore: l'evento è arrivato all'improvviso.
+crit.recurs = Si ripete: {k} eventi su {n} iniziano tra le {from} e le {to}.
+crit.recurs_no_hour = {n} eventi di questo tipo nel periodo analizzato, senza un orario fisso.
+crit.only_one = È l'unico evento di questo tipo nel periodo analizzato.
+crit.show_detail = Mostra il dettaglio
+
+# --- Segnali
+signal.elevated = più alto del solito
+signal.rising = in salita
+signal.same = (stesso indicatore)
+signal.lead = , da {dur}
+signal.ramp = rampa dello stesso indicatore
+
+# --- Gravità
+sev.high = Alta
+sev.medium = Media
+sev.low = Bassa
+
+# --- Indicatori
+ind.cpu_busy = CPU occupata
+ind.cpu_wait = CPU I/O wait
+ind.mem_used = Memoria usata
+ind.swap_used = Swap usato
+ind.disk_busy = Disco più occupato
+ind.fs_used = Filesystem più pieno
+ind.net_total = Rete totale
+
+# --- Sezioni nmon
+res.CPU_ALL = CPU totale (%)
+res.MEM = Memoria (MB)
+res.MEMNEW = Memoria (%)
+res.VM = Virtual memory
+res.PAGE = Paging
+res.PROC = Processi / context switch
+res.FILE = Attività file system
+res.JFSFILE = Filesystem usato (%)
+res.DISKBUSY = Disk busy (%)
+res.DISKREAD = Disk read (KB/s)
+res.DISKWRITE = Disk write (KB/s)
+res.DISKXFER = Disk transfers (IO/s)
+res.DISKBSIZE = Disk block size
+res.NET = Rete (KB/s)
+res.NETPACKET = Rete (pacchetti/s)
+res.NETERROR = Rete (errori)
+res.LPAR = LPAR
+res.NFSCLIV2 = NFS client v2
+res.NFSCLIV3 = NFS client v3
+res.cpu_socket = CPU socket {n} (%)
+res.cpu_core = CPU core {n} (%)
+
+# --- Processi
+procs.by_pid = PID
+procs.by_cmd = comando
+procs.by_args = comando e argomenti
+procs.plot_title = {metric} per {group}, {n} serie
+procs.title = Processi attivi nel periodo
+procs.group_by = Raggruppa per
+procs.group_pid = PID
+procs.group_cmd = Comando
+procs.group_args = Comando + argomenti
+procs.metric = Metrica
+procs.refresh = Aggiorna elenco
+procs.show_with = Mostra i processi con
+procs.peak = Picco
+procs.avg_cpu = CPU media
+procs.at_least = di almeno
+procs.search = Cerca per comando, argomenti, utente o PID
+procs.count = {n}, {sel} selezionati
+procs.col.proc = Processo
+procs.col.server = Server
+procs.col.user = Utente
+procs.col.pid = PID
+procs.col.avg = Media
+procs.col.peak = Picco
+procs.col.samples = Rilev.
+procs.col.first = Prima
+procs.col.last = Ultima
+procs.empty = Scegli il periodo e premi «Aggiorna elenco». Servono file registrati con nmon -T.
+procs.top = Primi
+procs.select_top = Seleziona i primi N
+procs.deselect = Deseleziona
+procs.stacked = Area impilata
+procs.draw = Disegna il grafico
+procs.click_row = Clic su una riga per selezionarla; il dettaglio compare qui.
+procs.detail = Server {server}, utente {user}, PID {pids} ({n}). CPU media {avg} %, picco {peak} %.
+procs.args = Argomenti: {args}
+procs.args_missing = non disponibili (manca la sezione UARG)
+procs.plot = Consumo nel tempo
+procs.plot_empty = Seleziona uno o più processi e premi «Disegna il grafico».
+
+# --- Analisi predittiva
+an.rules = Quando una risorsa è critica
+an.rerun = Ripeti l'analisi
+an.only_period = Solo il periodo selezionato
+an.over_pct = oltre il
+an.over = oltre
+an.percentile = ° percentile
+an.min_dur = Per almeno
+an.min_dur_post = minuti di fila
+an.merge = Unisci due eventi se distano meno di
+an.merge_post = minuti
+an.lookback = Cerca i segnali premonitori nei
+an.lookback_post = minuti precedenti
+an.scope_sel = Analisi sul periodo selezionato, {from} – {to}
+an.scope_all = Analisi su tutto il periodo caricato, {from} – {to}
+
+# --- Rischio
+risk.high = Rischio alto alle {hour}
+risk.medium = Rischio medio alle {hour}
+risk.low = Rischio basso, massimo alle {hour}
+risk.none = Nessun rischio dallo storico
+risk.above = . Già oltre soglia: {list}
+
+# --- Previsioni
+fc.title = Prossime 24 ore
+fc.subtitle = da {time}, in base a quando le criticità si sono ripetute
+fc.empty = Il rischio orario compare dopo l'analisi: carica i file nmon.
+fc.trends = Risorse che si avvicinano alla soglia
+fc.above = {value} %, già oltre la soglia di {thr} %
+fc.eta = {value} %, sale di {slope} punti all'ora: soglia tra {eta}
+fc.no_trends = Nessuna risorsa vicina alla soglia nei prossimi 7 giorni.
+fc.warnings = Avvisi
+fc.w_data_end = {server}: i dati finiscono {time}, prima degli altri server; le sue previsioni partono da lì.
+fc.w_signals = {server}: {hit} dei {tot} segnali che di solito precedono «{what}» sono attivi adesso.
+fc.w_hour = {server}: {what} attesa tra le {from} e le {to} di {day}.
+fc.w_period = {server}: {what} attesa verso {time} (si ripete con cadenza regolare).
+fc.no_warnings = Nessun avviso: nessun segnale premonitore attivo e nessuna ricorrenza affidabile.
+fc.short_history_one = Lo storico copre solo {n} giorno: le probabilità sono indicative.
+fc.short_history = Lo storico copre solo {n} giorni: le probabilità sono indicative.
+
+# --- Ricorrenze
+heat.title = Quando si ripetono
+heat.all_servers = Tutti i server
+heat.all_resources = Tutte le risorse
+heat.tip = {day} {hour}, {n}
+heat.empty = Le ricorrenze compaiono dopo l'analisi.
+heat.none = Nessuna criticità con questi filtri.
+heat.recurring = {k} criticità su {n} iniziano tra le {from} e le {to}, in {days} giorni diversi. Probabile un'attività pianificata: controlla la vista Processi in quella fascia.
+heat.not_fixed = Le {n} criticità non seguono un orario fisso: la fascia più frequente, {from}–{to}, ne raccoglie il {pct}%.
+heat.too_few = Troppo poche criticità per cercare una ricorrenza.
+heat.periodic = Si ripetono con cadenza regolare, circa ogni {period}.
+heat.weekday = Il {pct}% cade di {day}.
+
+# --- Segnali premonitori
+prec.title = Segnali che anticipano le criticità
+prec.subtitle = Un segnale conta se nei {n} minuti prima era più alto del solito o stava salendo
+prec.empty = Compaiono dopo l'analisi.
+prec.col.event = Criticità
+prec.col.server = Server
+prec.col.events = Eventi
+prec.col.signal = Segnale premonitore
+prec.col.trend = Andamento
+prec.col.present = Presente prima
+prec.col.lead = Anticipo tipico
+prec.none = nessuno
+prec.sudden = evento improvviso
+
+# --- Formati generici
+fmt.what_on_server = {what} su {server}
+fmt.k_of_n = {k} su {n}
+
+# --- Conteggi (singolare / plurale)
+count.server.one = {n} server
+count.server.other = {n} server
+count.nmon_file.one = {n} file nmon
+count.nmon_file.other = {n} file nmon
+count.file.one = {n} file
+count.file.other = {n} file
+count.event.one = {n} criticità
+count.event.other = {n} criticità
+count.process.one = {n} processo
+count.process.other = {n} processi

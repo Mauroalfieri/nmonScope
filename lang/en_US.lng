@@ -1,0 +1,378 @@
+# nmonScope — English (en_US)
+#
+# One entry per line: key = text. Lines starting with # are comments.
+# Placeholders in braces, such as {n} or {server}, are filled in by the program: keep them unchanged.
+# \n starts a new line. To add a language, copy this file as xx_YY.lng (for example fr_FR.lng) and translate the texts.
+# Keys missing from a language file fall back to this English file.
+
+# --- Language
+language.name = English (US)
+
+# --- Days
+day.short.0 = Mon
+day.short.1 = Tue
+day.short.2 = Wed
+day.short.3 = Thu
+day.short.4 = Fri
+day.short.5 = Sat
+day.short.6 = Sun
+day.cap.0 = Mon
+day.cap.1 = Tue
+day.cap.2 = Wed
+day.cap.3 = Thu
+day.cap.4 = Fri
+day.cap.5 = Sat
+day.cap.6 = Sun
+day.long.0 = Monday
+day.long.1 = Tuesday
+day.long.2 = Wednesday
+day.long.3 = Thursday
+day.long.4 = Friday
+day.long.5 = Saturday
+day.long.6 = Sunday
+
+# --- Months
+month.short.0 = Jan
+month.short.1 = Feb
+month.short.2 = Mar
+month.short.3 = Apr
+month.short.4 = May
+month.short.5 = Jun
+month.short.6 = Jul
+month.short.7 = Aug
+month.short.8 = Sep
+month.short.9 = Oct
+month.short.10 = Nov
+month.short.11 = Dec
+
+# --- Date formats
+date.wd_day_month = {wd} {month} {day}
+date.wd_day = {wd} {day}
+date.day_month = {month} {day}
+date.day_month_year = {month} {day}, {year}
+date.month_year = {month} {year}
+date.short_dt = %m/%d %H:%M
+
+# --- Numbers
+num.decimal = .
+
+# --- Durations
+dur.minutes = {n} minutes
+dur.day = {n} day
+dur.days = {n} days
+dur.hour = {n} hour
+dur.hours = {n} hours
+dur.and = and
+
+# --- Time estimates
+eta.minutes = about {n} minutes
+eta.hours = about {n} hours
+eta.days = about {n} days
+
+# --- Header
+header.dark = Dark theme
+header.no_files = No files loaded
+header.subtitle = {servers}, {files}, data from {from} to {to}
+header.language_tip = Interface language (files in the lang folder)
+
+# --- Views
+view.trend = Trends
+view.procs = Processes
+view.analysis = Predictive analysis
+
+# --- Buttons
+btn.add_files = Add nmon files
+btn.add_folder = Add folder
+btn.clear = Clear
+
+# --- Dialogs
+dialog.pick_files = Select nmon files
+dialog.filter_nmon = nmon files
+dialog.filter_all = All files
+dialog.pick_folder = Folder with nmon files
+
+# --- Errors
+errors.title = Files not read
+errors.intro = These files were not loaded:
+errors.no_nmon_data = {file}: no nmon data recognised
+
+# --- Status bar
+status.no_nmon_in = No .nmon files in {dir}.
+status.reading = Reading files: {done} of {total}…
+status.read_error = Reading stopped because of an error.
+status.loaded = Loaded {files} from {servers}. Process data (nmon -T) for {procs}.{failed}
+status.files_failed = {n} files could not be read.
+status.cleared = Data cleared.
+status.welcome = Load one or more nmon files to start: «Add nmon files», «Add folder», or drag them onto the window.
+status.dates_swapped = The start date is after the end date: swap them.
+status.bad_date = Invalid date: write it as YYYY-MM-DD HH:MM, for example 2026-11-17 02:00.
+status.thr_not_number = The threshold for «{name}» is not a number.
+status.load_first = Load one or more nmon files first.
+status.params_int = The analysis parameters in minutes must be whole numbers.
+status.analysis_skipped = Analysis not run: it needs sections such as CPU_ALL, MEM, DISKBUSY or NET and at least 10 samples.
+status.analysis_done = Analysis complete: {events} on {servers}.
+status.no_procs = No process data for the selected servers: you need files recorded with nmon -T (TOP and UARG sections).
+status.procs_listed = {n} active in the period on {servers}. Select the ones to draw.
+status.select_proc = Select at least one process from the list, or use «Select top N».
+status.language = Interface language: {name}.
+
+# --- Period
+period.title = Period
+period.from = From
+period.to = to
+period.all = Whole period
+period.7d = Last 7 days
+period.3d = Last 3 days
+period.24h = Last 24 hours
+period.n_days = {n} days
+period.n_hours = {n} hours
+period.n_min = {n} min
+
+# --- Period strip
+strip.hint = Drag on the strip to zoom into an interval, down to the minute; click a day or an hour to open it.
+strip.chronic = Not counted in the colours because they are over threshold almost all the time: {list}.
+strip.empty = The data period will appear here once nmon files are loaded.
+strip.reset = ‹ Whole period
+strip.reset_tip = Bring the strip and the charts back to the whole data period
+strip.block = ({dur} block)
+strip.tip_nodata = {server}, {when}: no data.
+strip.tip_peak = {server}, {when}: peak at {pct} % of the threshold.
+
+# --- Legend
+legend.load = Load relative to threshold
+legend.over = over
+legend.event = critical event
+
+# --- Lists
+list.none = None
+list.all = All
+list.filter = Filter…
+list.empty = No items.
+
+# --- Filters
+filters.servers = Servers
+filters.no_servers = No servers loaded.
+filters.n_files = {n}
+filters.resources = Resources
+filters.columns = Columns
+filters.columns_hint = Nothing selected: all columns.
+filters.highlight = Highlight critical events
+filters.loaded = Loaded files
+filters.loaded_none = None.
+
+# --- Charts
+charts.title = Charts
+charts.empty = Load one or more nmon files with «Add nmon files» or «Add folder», or drag them onto the window. The charts will appear here.
+charts.choose = Choose at least one server and one resource in the left column.
+charts.peak = peak {value} on {what}
+charts.legend_hidden = Legend hidden on charts with more than 8 series: narrow the columns or hover over the lines.
+
+# --- Chart navigation
+plot.pick_started = Start set at {time}: click the end point (Esc cancels).
+plot.hint = Click two points to zoom into the interval between them; scroll horizontally (or Shift + wheel) to move in time.
+plot.hint_detail = Drag to move; right-drag to zoom into an area; double-click or «Full view» to return to the period.
+
+# --- Chart buttons
+tb.zoom_out = Zoom −
+tb.zoom_out_tip_view = Widen the visible interval
+tb.zoom_in = Zoom +
+tb.zoom_in_tip_view = Narrow the visible interval
+tb.full_view = Full view
+tb.full_view_tip = Back to the whole chosen period
+tb.whole_period = Whole period
+tb.whole_period_tip = Back to the whole data period
+tb.zoom_out_tip = Double the period around its centre
+tb.zoom_in_tip = Halve the period around its centre
+tb.back = ‹ Back
+tb.back_tip = Back to the previous period
+
+# --- Event detail
+detail.subtitle = {time}, values in % of the threshold
+detail.back = Back to charts
+detail.severity = {sev} severity, peak {value} {unit}
+detail.y_axis = % of threshold
+detail.signal_window = signal window
+detail.event = critical event
+
+# --- Critical events
+crit.title = Critical events
+crit.in_period = {n} in the period
+crit.empty = Load nmon files: the analysis starts by itself and critical events appear here.
+crit.none = No critical events in this period with the current thresholds.
+crit.none_hidden = No critical events in this period. Widen the period or show the hidden severities again.
+crit.more = {n} more critical events not shown: narrow the period.
+crit.row = {day}, {from}–{to}, {dur}. Peak {peak} {unit} (threshold {thr})
+crit.before = In the {n} minutes before
+crit.no_data_before = Not enough data before the event.
+crit.no_signal = No warning signs: the event came suddenly.
+crit.recurs = Recurring: {k} of {n} events start between {from} and {to}.
+crit.recurs_no_hour = {n} events of this type in the analysed period, with no fixed time.
+crit.only_one = This is the only event of this type in the analysed period.
+crit.show_detail = Show detail
+
+# --- Signals
+signal.elevated = higher than usual
+signal.rising = rising
+signal.same = (same indicator)
+signal.lead = , from {dur} before
+signal.ramp = ramp of the same indicator
+
+# --- Severity
+sev.high = High
+sev.medium = Medium
+sev.low = Low
+
+# --- Indicators
+ind.cpu_busy = CPU busy
+ind.cpu_wait = CPU I/O wait
+ind.mem_used = Memory used
+ind.swap_used = Swap used
+ind.disk_busy = Busiest disk
+ind.fs_used = Fullest filesystem
+ind.net_total = Total network
+
+# --- nmon sections
+res.CPU_ALL = Total CPU (%)
+res.MEM = Memory (MB)
+res.MEMNEW = Memory (%)
+res.VM = Virtual memory
+res.PAGE = Paging
+res.PROC = Processes / context switches
+res.FILE = File system activity
+res.JFSFILE = Filesystem used (%)
+res.DISKBUSY = Disk busy (%)
+res.DISKREAD = Disk read (KB/s)
+res.DISKWRITE = Disk write (KB/s)
+res.DISKXFER = Disk transfers (IO/s)
+res.DISKBSIZE = Disk block size
+res.NET = Network (KB/s)
+res.NETPACKET = Network (packets/s)
+res.NETERROR = Network (errors)
+res.LPAR = LPAR
+res.NFSCLIV2 = NFS client v2
+res.NFSCLIV3 = NFS client v3
+res.cpu_socket = CPU socket {n} (%)
+res.cpu_core = CPU core {n} (%)
+
+# --- Processes
+procs.by_pid = PID
+procs.by_cmd = command
+procs.by_args = command and arguments
+procs.plot_title = {metric} by {group}, {n} series
+procs.title = Processes active in the period
+procs.group_by = Group by
+procs.group_pid = PID
+procs.group_cmd = Command
+procs.group_args = Command + arguments
+procs.metric = Metric
+procs.refresh = Refresh list
+procs.show_with = Show processes with
+procs.peak = Peak
+procs.avg_cpu = Average CPU
+procs.at_least = of at least
+procs.search = Search by command, arguments, user or PID
+procs.count = {n}, {sel} selected
+procs.col.proc = Process
+procs.col.server = Server
+procs.col.user = User
+procs.col.pid = PID
+procs.col.avg = Average
+procs.col.peak = Peak
+procs.col.samples = Smpl.
+procs.col.first = First
+procs.col.last = Last
+procs.empty = Choose the period and press «Refresh list». You need files recorded with nmon -T.
+procs.top = Top
+procs.select_top = Select top N
+procs.deselect = Deselect
+procs.stacked = Stacked area
+procs.draw = Draw chart
+procs.click_row = Click a row to select it; its details appear here.
+procs.detail = Server {server}, user {user}, PID {pids} ({n}). Average CPU {avg} %, peak {peak} %.
+procs.args = Arguments: {args}
+procs.args_missing = not available (UARG section missing)
+procs.plot = Usage over time
+procs.plot_empty = Select one or more processes and press «Draw chart».
+
+# --- Predictive analysis
+an.rules = When a resource is critical
+an.rerun = Run analysis again
+an.only_period = Selected period only
+an.over_pct = above the
+an.over = above
+an.percentile = th percentile
+an.min_dur = For at least
+an.min_dur_post = minutes in a row
+an.merge = Merge two events if less than
+an.merge_post = minutes apart
+an.lookback = Look for warning signs in the
+an.lookback_post = minutes before
+an.scope_sel = Analysis of the selected period, {from} – {to}
+an.scope_all = Analysis of the whole loaded period, {from} – {to}
+
+# --- Risk
+risk.high = High risk at {hour}
+risk.medium = Medium risk at {hour}
+risk.low = Low risk, highest at {hour}
+risk.none = No risk from history
+risk.above = . Already over threshold: {list}
+
+# --- Forecast
+fc.title = Next 24 hours
+fc.subtitle = from {time}, based on when critical events have recurred
+fc.empty = The hourly risk appears after the analysis: load nmon files.
+fc.trends = Resources approaching their threshold
+fc.above = {value} %, already over the {thr} % threshold
+fc.eta = {value} %, rising {slope} points per hour: threshold in {eta}
+fc.no_trends = No resource close to its threshold in the next 7 days.
+fc.warnings = Warnings
+fc.w_data_end = {server}: the data ends {time}, before the other servers; its forecast starts from there.
+fc.w_signals = {server}: {hit} of the {tot} signals that usually come before «{what}» are active now.
+fc.w_hour = {server}: {what} expected between {from} and {to} on {day}.
+fc.w_period = {server}: {what} expected around {time} (it recurs at regular intervals).
+fc.no_warnings = No warnings: no active warning signs and no reliable recurrence.
+fc.short_history_one = History covers only {n} day: the probabilities are indicative.
+fc.short_history = History covers only {n} days: the probabilities are indicative.
+
+# --- Recurrence
+heat.title = When they recur
+heat.all_servers = All servers
+heat.all_resources = All resources
+heat.tip = {day} {hour}, {n}
+heat.empty = Recurrences appear after the analysis.
+heat.none = No critical events with these filters.
+heat.recurring = {k} of {n} critical events start between {from} and {to}, on {days} different days. Probably a scheduled job: check the Processes view in that time slot.
+heat.not_fixed = The {n} critical events do not follow a fixed time: the most frequent slot, {from}–{to}, holds {pct}% of them.
+heat.too_few = Too few critical events to look for a recurrence.
+heat.periodic = They recur at regular intervals, about every {period}.
+heat.weekday = {pct}% of them fall on a {day}.
+
+# --- Warning signs
+prec.title = Signals that anticipate critical events
+prec.subtitle = A signal counts if, in the {n} minutes before, it was higher than usual or rising
+prec.empty = They appear after the analysis.
+prec.col.event = Critical event
+prec.col.server = Server
+prec.col.events = Events
+prec.col.signal = Warning sign
+prec.col.trend = Trend
+prec.col.present = Present before
+prec.col.lead = Typical lead time
+prec.none = none
+prec.sudden = sudden event
+
+# --- Generic formats
+fmt.what_on_server = {what} on {server}
+fmt.k_of_n = {k} of {n}
+
+# --- Counts (singular / plural)
+count.server.one = {n} server
+count.server.other = {n} servers
+count.nmon_file.one = {n} nmon file
+count.nmon_file.other = {n} nmon files
+count.file.one = {n} file
+count.file.other = {n} files
+count.event.one = {n} critical event
+count.event.other = {n} critical events
+count.process.one = {n} process
+count.process.other = {n} processes

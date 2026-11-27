@@ -1,6 +1,6 @@
 [package]
 name = "nmonscope"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "nmonScope: explore, chart and analyse nmon performance files"
 build = "build.rs"

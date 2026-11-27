@@ -49,6 +49,7 @@ jobs:
           New-Item -ItemType Directory -Force dist/pkg | Out-Null
           Copy-Item target/release/nmonScope.exe dist/pkg/
           Copy-Item -Recurse lang dist/pkg/lang
+          Copy-Item assets/icon/nmonscope.ico dist/pkg/nmonScope.ico
           Compress-Archive -Path dist/pkg/* -DestinationPath dist/nmonScope-windows-x86_64.zip
       - uses: actions/upload-artifact@v4
         with:
@@ -73,7 +74,9 @@ jobs:
           mkdir -p dist/pkg
           cp target/release/nmonScope dist/pkg/
           cp -R lang dist/pkg/lang
-          tar -czf dist/nmonScope-linux-x86_64.tar.gz -C dist/pkg nmonScope lang
+          cp assets/icon/png/nmonscope-256.png dist/pkg/nmonScope.png
+          cp assets/linux/nmonScope.desktop dist/pkg/
+          tar -czf dist/nmonScope-linux-x86_64.tar.gz -C dist/pkg nmonScope lang nmonScope.png nmonScope.desktop
       - uses: actions/upload-artifact@v4
         with:
           name: linux
@@ -88,6 +91,14 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - uses: actions/checkout@v4
+        with:
+          path: src
+          sparse-checkout: assets/icon
+      - name: Application icon (SVG and PNG) for the release page
+        run: |
+          cp src/assets/icon/nmonscope.svg dist/nmonScope-icon.svg
+          cp src/assets/icon/png/nmonscope-512.png dist/nmonScope-icon-512.png
       - uses: softprops/action-gh-release@v2
         with:
           name: nmonScope ${{ github.ref_name }}

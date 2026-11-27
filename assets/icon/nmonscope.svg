@@ -14,9 +14,6 @@
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <!-- oculare -->
   <circle cx="256" cy="256" r="204" fill="none" stroke="url(#g)" stroke-width="12"/>
-  <g stroke="url(#g)" stroke-width="12" stroke-linecap="round">
-    <path d="M256 30v28M256 454v28M30 256h28M454 256h28"/>
-  </g>
   <!-- monogramma n + ECG + S, tracciato unico -->
   <path transform="translate(0 -12)" fill="none" stroke="url(#g)" stroke-width="30"
         stroke-linecap="round" stroke-linejoin="round"

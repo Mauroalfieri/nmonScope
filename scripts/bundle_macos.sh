@@ -22,6 +22,8 @@ lipo -create -output "$BUNDLE/Contents/MacOS/$BIN" \
 
 # interface language files (editable; more can be added as xx_YY.lng)
 cp -R lang "$BUNDLE/Contents/Resources/lang"
+# application icon (Finder, Dock, Launchpad)
+cp assets/icon/nmonscope.icns "$BUNDLE/Contents/Resources/nmonScope.icns"
 
 cat > "$BUNDLE/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -32,6 +34,7 @@ cat > "$BUNDLE/Contents/Info.plist" <<PLIST
     <key>CFBundleDisplayName</key><string>$APP</string>
     <key>CFBundleIdentifier</key><string>io.github.nmonscope</string>
     <key>CFBundleExecutable</key><string>$BIN</string>
+    <key>CFBundleIconFile</key><string>nmonScope</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>

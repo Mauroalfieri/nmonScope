@@ -272,6 +272,8 @@ pub struct App {
     // vista dei grafici: un nuovo "epoch" riporta tutti i grafici al periodo intero
     view_epoch: u64,
     zoom_req: Option<f64>,
+    /// logo dell'intestazione (icona dell'app)
+    logo: Option<egui::TextureHandle>,
 }
 
 impl App {
@@ -535,6 +537,7 @@ impl App {
             heat_ind: String::new(),
             view_epoch: 0,
             zoom_req: None,
+            logo: crate::icon::logo_texture(ctx),
         };
         a.thr_ui = INDICATORS.iter().map(|(k, _, _, d, _)| (*k, true, format!("{d}"))).collect();
         a
@@ -943,6 +946,10 @@ impl App {
     fn header(&mut self, ui: &mut Ui) {
         let pal = self.pal.clone();
         ui.horizontal(|ui| {
+            if let Some(logo) = &self.logo {
+                ui.add(egui::Image::new(logo).fit_to_exact_size(vec2(40.0, 40.0)));
+                ui.add_space(4.0);
+            }
             ui.vertical(|ui| {
                 ui.label(txt_b("nmonScope", 21.0, pal.ink));
                 ui.label(txt(subtitle(&self.st, self.bounds), 13.0, pal.muted));

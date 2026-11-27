@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=nmonScope
+Comment=Explore, chart and analyse nmon performance files
+Exec=nmonScope %F
+Icon=nmonScope
+Terminal=false
+Categories=System;Monitor;Utility;
+StartupWMClass=nmonScope

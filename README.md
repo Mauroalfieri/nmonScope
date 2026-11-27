@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon/png/nmonscope-128.png" width="128" height="128" alt="nmonScope icon">
+</p>
+
 # nmonScope
 
 A fast desktop application to explore, chart and analyse [nmon](https://nmon.sourceforge.io/) performance files
@@ -73,6 +77,16 @@ Notes:
 - **Windows**: SmartScreen may warn about an unknown publisher; choose **More info → Run anyway**.
 - **Linux**: a desktop session (X11 or Wayland) with OpenGL is required. File dialogs use the XDG desktop portal,
   available on all mainstream desktops.
+
+On Linux the archive also contains `nmonScope.png` and `nmonScope.desktop`. To add nmonScope to the applications
+menu with its icon:
+
+```bash
+mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/256x256/apps
+cp nmonScope ~/.local/bin/ && cp -R lang ~/.local/bin/
+cp nmonScope.png ~/.local/share/icons/hicolor/256x256/apps/
+cp nmonScope.desktop ~/.local/share/applications/
+```
 
 ## Usage
 
@@ -221,11 +235,29 @@ Then:
 cargo build --release
 ```
 
+### Application icon
+
+The icon (an «nS» monogram whose stroke turns into a load wave, inside a thin eyepiece ring) lives in
+`assets/icon/`:
+
+| File | Used for |
+| --- | --- |
+| `nmonscope.svg` | master drawing |
+| `nmonscope-small.svg` | simplified drawing for 16–48 px (thicker strokes) |
+| `png/nmonscope-{16…1024}.png` | window icon and header logo (embedded with `include_bytes!`), Linux package |
+| `nmonscope.icns` | macOS app bundle (`scripts/bundle_macos.sh`) |
+| `nmonscope.ico` | Windows executable resource (`build.rs`, via `winresource`) |
+| `favicon.ico` | 16/32/48 px favicon |
+
+After changing the drawing, export the PNG, `.ico` and `.icns` files again and rebuild.
+
 ### Automatic builds and releases
 
 `.github/workflows/build.yml` builds macOS (universal `.dmg` and `.zip`), Windows (`.zip`) and Linux (`.tar.gz`)
 on every push to `main` and on pull requests; the files are available as workflow artifacts. Pushing a version tag
-publishes them as a GitHub Release:
+publishes them as a GitHub Release, together with the application icon (`nmonScope-icon.svg`,
+`nmonScope-icon-512.png`). Every build carries the icon: inside the macOS app, embedded in `nmonScope.exe` (plus
+`nmonScope.ico`), and as `nmonScope.png` with a `nmonScope.desktop` entry in the Linux archive:
 
 ```bash
 git tag v0.1.0

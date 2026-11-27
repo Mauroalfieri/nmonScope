@@ -14,6 +14,7 @@ mod i18n;
 mod analysis;
 mod app;
 mod data;
+mod icon;
 mod theme;
 
 use std::collections::{BTreeMap, HashMap};
@@ -222,9 +223,14 @@ fn main() -> eframe::Result {
     if let Some(code) = lang_arg {
         i18n::set(&code);
     }
+    let mut viewport = eframe::egui::ViewportBuilder::default();
+    if let Some(ic) = icon::window_icon() {
+        viewport = viewport.with_icon(ic);
+    }
     let options = eframe::NativeOptions {
-        viewport: eframe::egui::ViewportBuilder::default()
+        viewport: viewport
             .with_title("nmonScope")
+            .with_app_id("nmonScope")
             .with_inner_size([1520.0, 960.0])
             .with_min_inner_size([1180.0, 720.0])
             .with_drag_and_drop(true),
